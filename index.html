@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Delivery Dashboard</title>
+
+  <!-- CSS Styling -->
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    .dashboard {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #222;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      color: #ff6f00;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin: 15px 0;
+      cursor: pointer;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .order-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .order-card h3 {
+      margin: 0 0 10px 0;
+    }
+
+    .order-card p {
+      margin: 5px 0;
+      color: #555;
+    }
+
+    .status {
+      font-weight: bold;
+      color: green;
+    }
+
+    .header {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + ReactDOM via CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- React Code -->
+  <script type="text/babel">
+    const { useState } = React;
+
+    const ordersData = [
+      { id: 1, customer: "Alice", item: "Pizza Margherita", status: "Delivered" },
+      { id: 2, customer: "Bob", item: "Sushi Set", status: "Preparing" },
+      { id: 3, customer: "Charlie", item: "Veggie Burger", status: "Out for delivery" },
+      { id: 4, customer: "Dana", item: "Pasta Carbonara", status: "Delivered" }
+    ];
+
+    function Sidebar() {
+      return (
+        <div className="sidebar">
+          <h2>FoodDash</h2>
+          <ul>
+            <li>Dashboard</li>
+            <li>Orders</li>
+            <li>Menu</li>
+            <li>Customers</li>
+            <li>Settings</li>
+          </ul>
+        </div>
+      );
+    }
+
+    function OrderCard({ order }) {
+      return (
+        <div className="order-card">
+          <h3>{order.item}</h3>
+          <p>Customer: {order.customer}</p>
+          <p className="status">Status: {order.status}</p>
+        </div>
+      );
+    }
+
+    function MainContent() {
+      const [orders] = useState(ordersData);
+
+      return (
+        <div className="main-content">
+          <div className="header">Today's Orders</div>
+          {orders.map(order => (
+            <OrderCard key={order.id} order={order} />
+          ))}
+        </div>
+      );
+    }
+
+    function Dashboard() {
+      return (
+        <div className="dashboard">
+          <Sidebar />
+          <MainContent />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<Dashboard />);
+  </script>
+</body>
+</html>
